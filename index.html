@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PulseOps · SRE simulator</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="style.css">
+<script type="module" src="app.mjs"></script>
+</head>
+<body>
+<header><div class="wrap bar">
+<div class="brand"><b data-icon="pulse"></b>PulseOps</div>
+<nav><a href="#overview" data-icon="grid">Overview</a><a href="#agents" data-icon="bot">Agents</a><a href="#activity" data-icon="list">Activity log</a></nav>
+<div class="controls"><span id="live"></span><button id="pause"></button><button id="reset" data-icon="reset" title="Reset simulation" aria-label="Reset simulation"></button></div>
+</div></header>
+<main class="wrap">
+<div class="heading"><div><h1></h1><p id="subtitle"></p></div><button class="primary" id="inject" data-icon="plus">Inject alert</button></div>
+<section id="metrics"></section>
+<div class="layout">
+<section class="panel" id="queue">
+<div class="top"><h2>Alert queue <span id="count"></span></h2><select id="filter" aria-label="Filter alerts"><option>Active</option><option>Critical</option><option>Warning</option><option>Resolved</option><option>All alerts</option></select></div>
+<div class="row labels"><span>Alert / Resource</span><span>Severity</span><span>Status</span><span>Age</span><span>Action</span></div>
+<div id="rows"></div>
+<div class="foot"><span id="summary"></span><span id="next"></span></div>
+</section>
+<section class="panel" id="fleet"><div class="top"><h2>Agent fleet</h2><span id="enabled"></span></div><div id="cards"></div></section>
+</div>
+<section class="panel" id="log"><div class="top"><h2>Agent activity</h2><a href="#activity">View full log →</a></div><div id="events"></div></section>
+<footer>PulseOps &nbsp; / &nbsp; Simulated infrastructure only · Times use the simulation clock</footer>
+</main>
+<dialog><form method="dialog"><button class="close" aria-label="Close">×</button></form><div id="content"></div></dialog>
+</body></html>
